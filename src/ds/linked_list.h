@@ -35,6 +35,21 @@ class LinkedList {
                 }
             }
 
+            LinkedList& operator = (const LinkedList& originalList) {
+                if (this == &originalList) {
+                    return * this;
+                }
+
+                this->clear();
+                Node * other = originalList.head;
+                while (other != nullptr) {
+                    this->push_back(other->data);
+                    other = other->next;
+                }
+
+                return * this;
+            }
+
             void push_back(const T& value) { // bug somewhere... 
                 Node * newNode = new Node{value, nullptr}; // 
 

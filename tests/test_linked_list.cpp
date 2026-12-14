@@ -48,6 +48,28 @@ int main() {
     std::cout << (original.front() == 1 ? "PASS" : "FAIL") << ": original front is still 1\n";
     std::cout << (copy.front() == 2 ? "PASS" : "FAIL") << ": popped successfully\n";
 
+    LinkedList<int> a;
+    a.push_back(1);
+    a.push_back(2);
+    a.push_back(3);
+
+    LinkedList<int> b;
+    b.push_back(7);
+    b.push_back(8);
+
+    b = a;
+    std::cout << (b.size() == 3 ? "PASS" : "FAIL") << ": b has size 3 after assignment\n";
+    std::cout << (b.front() == 1 ? "PASS" : "FAIL") << ": b's old 7 and 8 are gone\n";
+    b.pop_front();
+    std::cout << (b.size() == 2 ? "PASS" : "FAIL") << ": checking the node content \n";
+    std::cout << (a.size() == 3 ? "PASS" : "FAIL") << ": a did not change, still size 3\n";
+    std::cout << (a.front() == 1 ? "PASS" : "FAIL") << ": front is still 2 for a\n";
+
+    a = a;
+    std::cout << (a.size() == 3 ? "PASS" : "FAIL") << "\n";
+    std::cout << (a.front() == 1 ? "PASS" : "FAIL") << "\n";
+
+
     return 0;
 }
 
