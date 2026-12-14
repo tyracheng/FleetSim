@@ -1,4 +1,5 @@
 #pragma once
+#include <cassert>
 
 template<typename T>
 class LinkedList {
@@ -83,6 +84,7 @@ class LinkedList {
             }
 
             T& front() {
+                assert(!empty());
                 return head->data;
             }
 
