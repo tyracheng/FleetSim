@@ -35,7 +35,20 @@ int main() {
     std::cout << (list.empty() ? "PASS" : "FAIL") << ": empty\n";
 
 
-    return 0;
+    LinkedList<int> original;
+    original.push_back(1);
+    original.push_back(2);
+    original.push_back(3); 
+    LinkedList<int> copy(original);
+    std::cout << (copy.size() == 3 ? "PASS" : "FAIL") << ": copied successfully: size 3\n";
+    std::cout << (copy.front() == 1 ? "PASS" : "FAIL") << ": copied successfully: front is 1\n";
+    copy.pop_front();
+    std::cout << (copy.size() == 2 ? "PASS" : "FAIL") << ": copy is size 2\n";
+    std::cout << (original.size() == 3 ? "PASS" : "FAIL") << ": original is still size 3\n";
+    std::cout << (original.front() == 1 ? "PASS" : "FAIL") << ": original front is still 1\n";
+    std::cout << (copy.front() == 2 ? "PASS" : "FAIL") << ": popped successfully\n";
 
-    
+    return 0;
 }
+
+// clang++ -std=c++17 -Wall -Wextra -g tests/test_linked_list.cpp -o test_linked_list && ./test_linked_list

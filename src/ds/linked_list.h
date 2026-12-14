@@ -23,6 +23,18 @@ class LinkedList {
                 clear();
             }
 
+            LinkedList(const LinkedList& originalList) { // copy 
+                head = nullptr;
+                tail = nullptr; 
+                size_ = 0;
+
+                Node * other = originalList.head;
+                while (other != nullptr) {
+                    push_back(other->data);
+                    other = other->next; 
+                }
+            }
+
             void push_back(const T& value) { // bug somewhere... 
                 Node * newNode = new Node{value, nullptr}; // 
 
