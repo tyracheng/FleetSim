@@ -7,9 +7,23 @@ private:
     LinkedList<T> items;
 
 public:
-    void push(const T& value) { }
-    void pop() { }
-    T& top() { }
-    int size() const { }
-    bool empty() const { }
+    void push(const T& value) {
+        items.push_front(value);
+    }
+
+    void pop() { 
+        items.pop_front();
+    }
+
+    T& top() { 
+        return items.front();
+    }
+
+    int size() const { 
+        return items.size();
+    }
+
+    bool empty() const { 
+        return items.empty();
+    }
 };
