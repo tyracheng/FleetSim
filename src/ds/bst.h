@@ -1,6 +1,6 @@
 #pragma once
 #include "linked_list.h"
-// rewrite EVERYTHING
+
 template <typename T> 
 class BST {
 private:
@@ -13,7 +13,7 @@ private:
     int size_;
 
 public:
-    BST() { 
+    BST() {
         root = nullptr;
         size_ = 0;
     }
@@ -59,6 +59,7 @@ public:
             }
             
         }
+        
         return false; 
     }
 
@@ -87,7 +88,7 @@ public:
         return root == nullptr; 
     }
 
-    void zeroOneChildRemove(Node *& node) {
+    void zeroOneChildRemove(Node*& node) {
         Node * temp = node;
         if (node->right == nullptr) {
             node = node->left; // REASSIGNMENT 
@@ -100,13 +101,13 @@ public:
         temp = nullptr;
     }
 
-    void twoChildrenRemove(Node *& node) {
+    void twoChildrenRemove(Node*& node) {
         Node * replacement = rightMost(node->left);
         node->key = replacement->key;
         remove_helper(node->left, node->key); // 
     }
 
-    Node * rightMost(Node * node) {
+    Node * rightMost(Node* node) {
         if (node->right == nullptr) {
             return node;
         } else {
@@ -135,7 +136,7 @@ public:
         remove_helper(root, key);
     }
 
-    void in_order_helper(const Node * node, LinkedList<T>& out) const {
+    void in_order_helper(const Node* node, LinkedList<T>& out) const {
         if (node == nullptr) {
             return;
         }
@@ -150,7 +151,7 @@ public:
         in_order_helper(root, out);
     }
 
-    void pre_order_helper(const Node * node, LinkedList<T>& out) const {
+    void pre_order_helper(const Node* node, LinkedList<T>& out) const {
         if (node == nullptr) {
             return;
         }
@@ -163,7 +164,7 @@ public:
         pre_order_helper(root, out);
     }
 
-    void post_order_helper(const Node * node, LinkedList<T>& out) const {
+    void post_order_helper(const Node* node, LinkedList<T>& out) const {
         if (node == nullptr) {
             return;
         }
@@ -177,7 +178,7 @@ public:
     }
 
 
-    void destroy(Node * node) { // kill the whole tree in post order
+    void destroy(Node* node) { // kill the whole tree in post order
         if (node == nullptr) {
             return;
         }
