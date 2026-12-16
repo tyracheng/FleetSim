@@ -8,7 +8,7 @@ private:
 
 public:
     void push(const T& value) {
-        items.push_front(value);
+        items.push_front(value); //
     }
 
     void pop() { 
