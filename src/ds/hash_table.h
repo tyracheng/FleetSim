@@ -17,9 +17,29 @@ private:
     }
 
     void resize() { 
-        capacity_ = capacity * 2; // not done yet
+        int oldCapacity = capacity_;
+        Node** oldBuckets = buckets;
 
-        /* new array of double the capacity, move every entry into it (rehash), free the old array */ 
+        capacity_ = oldCapacity * 2;
+        buckets = new Node*[capacity_];
+
+        for (int i = 0; i < capacity_; i++) { // making the new array
+            buckets[i] = nullptr;
+        }
+
+        for (int i = 0; i < oldCapacity; i++) {
+            Node * curr = oldBuckets[i];
+            while (curr != nullptr) { // relinking the nodes to the new array 
+                int index = hash(curr->key); 
+                Node * next = curr->next;
+                curr->next = buckets[index];
+                buckets[index] = curr;
+                curr = next; 
+
+            }
+        }
+
+        delete[] oldBuckets;
     }
 
 public:
@@ -49,6 +69,7 @@ public:
     void put(int key, const V& value) { 
         int index = hash(key);
 
+
         Node * curr = buckets[index]; 
         while (curr != nullptr) {
             if (curr->key == key) {
@@ -63,7 +84,9 @@ public:
 
         size_++;
 
-        // no resizing array yet
+        if (load_factor() > 0.8) {
+            resize();
+        }
     }
     bool get(int key, V& out) const { 
         int index = hash(key);
