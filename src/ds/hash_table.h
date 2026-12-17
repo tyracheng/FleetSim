@@ -69,7 +69,6 @@ public:
     void put(int key, const V& value) { 
         int index = hash(key);
 
-
         Node * curr = buckets[index]; 
         while (curr != nullptr) {
             if (curr->key == key) {
@@ -88,6 +87,7 @@ public:
             resize();
         }
     }
+
     bool get(int key, V& out) const { 
         int index = hash(key);
 
@@ -129,7 +129,7 @@ public:
         while (curr != nullptr) {
             if (curr->key == key) {
                 Node * temp = curr;
-                buckets[index] = curr->next; // rememebr what buckets is pointing to 
+                buckets[index] = curr->next; // remember what buckets is pointing to, not curr = curr->next b/c local
                 delete temp;
                 size_--;
                 return true;
