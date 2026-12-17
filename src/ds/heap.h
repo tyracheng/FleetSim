@@ -7,9 +7,6 @@ private:
     int size_; // how many tasks are waiting
     int capacity_; // how many slots data_ has
 
-    // A new order arrives at the bottom. Move it up until it's in the
-    // right place relative to its parent.
-    // 
     void sift_up(int i) {
         while (i > 0 && data_[i] < data_[(i-1)/2]) {
             T temp = data_[i];
