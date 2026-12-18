@@ -3,100 +3,200 @@
 #include "heap.h"
 #include "disjoint_sets.h" 
 
-namespace GraphAlgos {
+namespace GraphAlgos { // REDO EVERYTHING... 
 
-// Waiting entry for Dijkstra and Prim: "location v is reachable at cost key".
+// waiting entry for dijkstra and prim: "location v is reachable at cost key".
 struct HeapItem {
-    int key;
-    int v;
+    int key; // priority number the heap sorts by
+    int v; // location number this entry is about
     bool operator<(const HeapItem& o) const {
-        // TODO: smaller key comes out first; if keys are equal, smaller v first.
-        return false;
+        if (key != o.key) {
+            return key < o.key; // my key's smaller, so yes, come out before o's 
+        } else {
+            return v < o.v;
+        }
     }
 };
 
-// Kruskal's sorted list entry: one aisle between u and v with weight w.
+// kruskal's sorted list entry: one aisle between u and v with weight w.
 struct EdgeItem {
-    int w;
-    int u;
-    int v;
+    int w; // weight
+    int u; // location 1
+    int v; // location 2
     bool operator<(const EdgeItem& o) const {
-        // TODO: smaller weight first; if equal, smaller u first, then smaller v.
-        return false;
+        if (w != o.w) {
+            return w < o.w;
+        } else {
+            if (u != o.u) { // smaller id (location number) comes first 
+                return u < o.u;
+            } else {
+                return v < o.v;
+            }
+        }
     }
 };
 
-// PA3 Frontier: "robot wants to claim vertex, at total travel time key".
+// "robot wants to claim vertex, at total travel time key".
 struct Frontier {
-    long key;
-    int vertex;
-    int robot;
+    long key; // priority number the heap sorts by
+    int vertex; // location number this entry is about
+    int robot; // which robot is making this claim
     bool operator<(const Frontier& o) const {
-        // TODO (PA3 order): smaller key first; equal keys: smaller vertex first;
-        //                   equal keys and vertex: smaller robot first.
-        return false;
+        if (key != o.key) {
+            return key < o.key;
+        } else {
+            if (vertex != o.vertex) {
+                return vertex < o.vertex;
+            } else {
+                return robot < o.robot; 
+            }
+        }
+
     }
 };
 
-// FLEETSIM: fastest travel time (sum of aisle weights) from a dock to every location.
-// Notes: Dijkstra. dist[v] = -1 if v can't be reached. parent[v] = the location you
-// came from on the fastest route (-1 for start and unreachable ones).
+// fastest travel time (sum of aisle weights) from a dock to every location. bfs + heap
 // dist and parent are made by the caller, one slot per location.
-// TODO:
-//   1) set every dist[i] and parent[i] to -1.
-//   2) make a bool array `done` (all false) for "fastest route to this location is final".
-//      Remember to delete[] it.
-//   3) Heap<HeapItem> pq; dist[start] = 0; push {0, start}.
-//   4) while pq isn't empty: pop an item. If done[item.v], skip it (stale entry).
-//      Otherwise mark it done, then for each aisle e out of item.v (w = e->to):
-//      newCost = dist[item.v] + e->weight. If w isn't done and (dist[w] == -1 or
-//      newCost < dist[w]): update dist[w], set parent[w], push {newCost, w}.
 inline void dijkstra(const Graph& g, int start, int* dist, int* parent) {
+    int n = g.num_vertices();
+    bool * done = new bool[n]; // fastest route to this location is final
+    Heap<HeapItem> priorityQueue;
+
+    for (int i = 0; i < n; i++) {
+        dist[i] = -1;
+        parent[i] = -1;
+        done[i] = false; 
+    }
+
+    dist[start] = 0;
+    priorityQueue.push({0, start}); // distance for every vertex in it
+
+    while (!priorityQueue.empty()) {
+        HeapItem item = priorityQueue.pop();
+        if (done[item.v] == false) {
+            done[item.v] = true; // shortest path found
+            for (const Graph::Edge * e = g.edges_of(item.v); e != nullptr; e = e->next) {
+                int w = e->to;
+                int newCost = dist[item.v] + e->weight;
+                if (done[w] == false && (dist[w] == -1 || newCost < dist[w])) {
+                    dist[w] = newCost; 
+                    parent[w] = item.v;
+                    priorityQueue.push({newCost, w});
+                }
+            }
+        }
+    }
+
+    delete[] done;
 }
 
-// FLEETSIM: the route a robot drives from start to end, as a list of locations.
-// path is made by the caller (one slot per location). Returns how many locations are
-// in the route (start and end included), or -1 if end can't be reached.
-// TODO:
-//   1) make local dist and parent arrays (new int[n]) and call dijkstra.
-//   2) if dist[end] == -1: delete[] both and return -1.
-//   3) walk from end back to start with parent[] (end, parent[end], ...), counting steps.
-//   4) fill path so path[0] is start and path[count-1] is end (the walk gave it backwards).
-//   5) delete[] both arrays, return the count.
+// the route a robot drives from start to end, as a list of locations.
+// path is made by the caller (one slot per location). 
+// returns how many locations are in the route (start and end included), or -1 if end can't be reached.
 inline int shortest_route(const Graph& g, int start, int end, int* path) {
-    return -2;
+    int n = g.num_vertices();
+    int * dist = new int[n];
+    int * parent = new int[n];
+    dijkstra(g, start, dist, parent);
+
+    if (dist[end] == -1) {
+        delete[] dist;
+        delete[] parent;
+        return -1;
+    }
+
+    int curr = end;
+    int count = 0; // how many locations? 
+    while (curr != -1) { // walking from end back to start, counting steps
+        count++;
+        curr = parent[curr]; 
+    }
+
+    curr = end;
+    for (int i = count - 1; i >= 0; i--) {
+        path[i] = curr;
+        curr = parent[curr];
+    }
+
+    delete[] dist;
+    delete[] parent;
+
+    return count;
+
 }
 
-// FLEETSIM: cheapest set of aisles that keeps start's whole zone connected.
-// Notes: Prim. Returns the total weight of those aisles. parent[v] = the location v was
-// attached from (-1 for start and for locations outside start's zone).
-// Unlike Dijkstra, an entry's key is just ONE aisle's weight, not a running total.
-// TODO:
-//   1) set parent[i] = -1 for all; make bool array inTree (all false) and int array best
-//      (all -1: cheapest aisle seen into each location). delete[] both at the end.
-//   2) Heap<HeapItem> pq; best[start] = 0; push {0, start}; total = 0.
-//   3) while pq isn't empty: pop. If inTree[item.v], skip. Mark it, add item.key to total.
-//      For each aisle e out of item.v (w = e->to): if w isn't in the tree and
-//      (best[w] == -1 or e->weight < best[w]): best[w] = e->weight, parent[w] = item.v,
-//      push {e->weight, w}.
-//   4) delete[] the arrays and return total.
+// keep the lowest-travel-time set of aisles that leaves the zone connected.
 inline int prim(const Graph& g, int start, int* parent) {
-    return -2;
+    int n = g.num_vertices();
+    bool * inTree = new bool[n];
+    int * best = new int[n];
+
+    for (int i = 0; i < n; i++) {
+        parent[i] = -1;
+        inTree[i] = false;
+        best[i] = -1;
+    }
+
+    Heap<HeapItem> priorityQueue;
+    best[start] = 0;
+    priorityQueue.push({0, start});
+    int total = 0;
+
+    while (!priorityQueue.empty()) {
+        HeapItem item = priorityQueue.pop();
+
+        if (inTree[item.v] == false) {
+            inTree[item.v] = true;
+            total += item.key;
+
+            for (const Graph::Edge * e = g.edges_of(item.v); e != nullptr; e = e->next) {
+                int w = e->to;
+                if (inTree[w] == false && (best[w] == -1 || e->weight < best[w])) {
+                    best[w] = e->weight;
+                    parent[w] = item.v;
+                    priorityQueue.push({e->weight, w});
+                }
+            }
+        }
+    }
+
+    delete[] inTree;
+    delete[] best;
+    
+    return total;
+
 }
 
-// FLEETSIM: cheapest aisles keeping EVERY zone of the warehouse connected (a spanning
-// forest). Lab_graphs findMST. Fills us[], vs[], ws[] with the chosen aisles, cheapest
-// first, and returns how many were chosen. The caller makes the arrays, big enough for
-// g.num_edges() entries.
-// TODO:
-//   1) Heap<EdgeItem> pq. For each location u, for each aisle e out of u: if u < e->to,
-//      push {e->weight, u, e->to} (that takes each two-way aisle once, not twice).
-//   2) DisjointSets ds; ds.addelements(g.num_vertices()).
-//   3) count = 0. While pq isn't empty: pop an edge. If ds.same_set(u, v) it would close
-//      a loop, so skip it. Otherwise ds.setunion(u, v), store it at index count, count++.
-//   4) return count.
+// keep the lowest-travel-time aisles that leave each zone connected.
 inline int kruskal(const Graph& g, int* us, int* vs, int* ws) {
-    return -2;
+    int n = g.num_vertices();
+    Heap<EdgeItem> priorityQueue; 
+
+    DisjointSets disjointSets;
+    disjointSets.addelements(g.num_vertices());
+    int count = 0;
+
+    for (int u = 0; u < n; u++) {
+        for (const Graph::Edge * e = g.edges_of(u); e != nullptr; e = e->next) {
+            if (u < e->to) {
+                priorityQueue.push({e->weight, u, e->to});
+            }
+        }
+    }
+
+    while (!priorityQueue.empty()) {
+        EdgeItem e = priorityQueue.pop();
+        if (disjointSets.same_set(e.u, e.v) == false) {
+            disjointSets.setunion(e.u, e.v);
+            us[count] = e.u;
+            vs[count] = e.v;
+            ws[count] = e.w;
+            count++;
+        }
+    }
+
+    return count; 
+
 }
 
 // FLEETSIM: every robot claims the locations it can reach fastest. PA3 Crystals::grow.
@@ -112,6 +212,42 @@ inline int kruskal(const Graph& g, int* us, int* vs, int* ws) {
 //      unclaimed, push {f.key + e->weight, e->to, f.robot}.
 inline void claim_territories(const Graph& g, const int* robots, int numRobots,
                               int* owner, int* cost) {
+    int n = g.num_vertices();
+    for (int i = 0; i < n; i++) {
+        owner[i] = -1;
+        cost[i] = -1;
+    }
+
+    for (int r = 0; r < numRobots; r++) {
+        int loc = robots[r]; // location loc where robots start
+        owner[loc] = r;
+        cost[loc] = 0;
+    }
+
+    Heap<Frontier> priorityQueue; 
+    for (int r = 0; r < numRobots; r++) {
+        for (const Graph::Edge * e = g.edges_of(robots[r]); e != nullptr; e = e->next) {
+            if (owner[e->to] == -1) {
+                priorityQueue.push({e->weight, e->to, r});
+            }
+        }
+    }
+
+    while (!priorityQueue.empty()) {
+        Frontier f = priorityQueue.pop();
+        if (owner[f.vertex] == -1) {
+            owner[f.vertex] = f.robot;
+            cost[f.vertex] = f.key;
+
+            for (const Graph::Edge * e = g.edges_of(f.vertex); e != nullptr; e = e->next) {
+                if (owner[e->to] == -1) {
+                    priorityQueue.push({f.key + e->weight, e->to, f.robot});
+                }
+            }
+        }
+
+
+    }
 }
 
 } // namespace GraphAlgos
