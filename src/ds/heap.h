@@ -52,6 +52,23 @@ private:
 
     }
 
+    void build(const T* items, int n) {
+        while (capacity_ < n) {
+            grow();
+        }
+
+        for (int i = 0; i < n; i++) {
+            data_[i] = items[i];
+        }
+
+        size_ = n;
+        
+        for (int i = (n-1)/2; i >=0; i--) {
+            sift_down(i);
+        }
+        
+    }
+
     // The queue is full, so make room for more orders.
     void grow() {
         int oldCapacity = capacity_;
@@ -111,5 +128,13 @@ public:
     }
     bool empty() const {
         return size_ == 0; 
+    }
+
+    inline void heapsort(T * a, int n) {
+        Heap<T> h;
+        h.build(a, n);
+        for (int k = 0; k < n; k++) {
+            a[k] = h.pop();
+        }
     }
 };
