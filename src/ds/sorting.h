@@ -1,8 +1,7 @@
 #pragma once
 
 template <typename T>
-bool check_sorted(const T* arr, int n) { // array and number of items
-    // return true if array is in non decreasing order
+bool check_sorted(const T* arr, int n) { 
     if (n == 0 || n == 1) {
         return true;
     } else {
@@ -17,7 +16,7 @@ bool check_sorted(const T* arr, int n) { // array and number of items
 }
 
 template <typename T>
-void insertion_sort(T* arr, int n) { // rewrite from memory... 
+void insertion_sort(T* arr, int n) { 
     for (int i = 1; i < n; i++) {
         int j = i; //
         while (j > 0) { //
@@ -48,7 +47,7 @@ void selection_sort(T* arr, int n) {
 }
 
 template <typename T>
-void merge(T* arr, T* temp, int lo, int mid, int hi) { // retype from memory
+void merge(T* arr, T* temp, int lo, int mid, int hi) {
     int i = lo; //
     int j = mid; //
     int k = 0; //
@@ -77,14 +76,14 @@ void merge(T* arr, T* temp, int lo, int mid, int hi) { // retype from memory
     }
 
     for (int x = 0; x < hi; x++) {
-        arr[x] = temp[x]; // copy 
+        arr[x] = temp[x]; 
     } 
 
 
 }
 
-template <typename T> // omfg u suck retype this all from memory
-void merge_sort_helper(T* arr, T* tmp, int lo, int hi) { // division portion
+template <typename T> 
+void merge_sort_helper(T* arr, T* tmp, int lo, int hi) { 
     if (hi-lo <= 1) {
         return;
     }

@@ -125,3 +125,25 @@ class LinkedList {
             size_ = 0;
         }
 };
+
+
+// doubly linked list
+// if (curr == head) {
+//     head = curr->next;
+//     if (head != nullptr) {
+//         head->prev = nullptr;
+//     } 
+// } else {
+//     curr->prev->next = curr->next;
+// }
+
+// if (curr == tail) {
+//     tail = curr->prev;
+//     if (tail != nullptr) {
+//         tail->next = nullptr;
+//     }
+// } else {
+//     curr->next->prev = curr->prev;
+// }
+
+// delete curr; 

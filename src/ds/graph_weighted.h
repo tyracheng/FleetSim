@@ -3,7 +3,7 @@
 #include "heap.h"
 #include "disjoint_sets.h" 
 
-namespace GraphAlgos { // REDO EVERYTHING... 
+namespace GraphAlgos { 
 
 // waiting entry for dijkstra and prim: "location v is reachable at cost key".
 struct HeapItem {
@@ -199,17 +199,7 @@ inline int kruskal(const Graph& g, int* us, int* vs, int* ws) {
 
 }
 
-// FLEETSIM: every robot claims the locations it can reach fastest. PA3 Crystals::grow.
-// robots[r] = the location robot r starts at (all different). owner[v] = the robot that
-// claims v (-1 if none can reach it), cost[v] = that robot's travel time (-1 if none).
-// TODO (follow PA3 grow):
-//   1) set owner[i] = -1 and cost[i] = -1 for all.
-//   2) each robot r claims its own location: owner = r, cost = 0.
-//   3) Heap<Frontier> pq. For r = 0, 1, ...: for each aisle e out of robots[r]: if
-//      e->to is unclaimed, push {e->weight, e->to, r}.
-//   4) while pq isn't empty: pop f. If owner[f.vertex] != -1, skip. Otherwise claim it:
-//      owner = f.robot, cost = f.key. Then for each aisle e out of f.vertex: if e->to is
-//      unclaimed, push {f.key + e->weight, e->to, f.robot}.
+// every robot claims the locations it can reach fastest. 
 inline void claim_territories(const Graph& g, const int* robots, int numRobots,
                               int* owner, int* cost) {
     int n = g.num_vertices();

@@ -17,7 +17,7 @@ private:
     }
 
     bool hasAChild(int i) {
-        return 2*i+1 < size_;
+        return 2*i + 1 < size_;
     }
     
     bool hasARightChild(int i) {

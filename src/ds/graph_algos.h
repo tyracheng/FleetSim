@@ -59,7 +59,7 @@ inline int min_edge_weight(const Graph& g, int start) {
         dist[i] = -1; // mark as unvisited
     }
 
-    dist[start] = 0; //
+    dist[start] = 0; 
     Queue<int> bag;
     bag.enqueue(start);
 
@@ -114,9 +114,9 @@ inline void multi_source_bfs(const Graph& g, const int* sources, int numSources,
         for (const Graph::Edge * e = g.edges_of(v); e != nullptr; e = e->next) {
             int w = e->to;
                 if (dist[w] == -1) {
-                dist[w] = dist[v] + 1;
-                bag.enqueue(w);
-            }
+                    dist[w] = dist[v] + 1;
+                    bag.enqueue(w);
+                }
 
         }
     }
@@ -154,8 +154,7 @@ inline int dfs(const Graph& g, int start, int* order) {
     return count; 
 }
 
-// give every location a zone id, and report how many zones the
-// warehouse has. 
+// give every location a zone id, and report how many zones the warehouse has. 
 inline void label_visit(const Graph& g, int v, int id, int* label) {
     label[v] = id;
 
@@ -187,4 +186,4 @@ inline int label_components(const Graph& g, int* label) {
     return id; 
 }
 
-} // namespace GraphAlgos
+} 

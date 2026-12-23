@@ -1,0 +1,1 @@
+// clang++ -std=c++17 -Wall -Wextra -g tests/test_warehouse_map.cpp -o test_map && ./test_map

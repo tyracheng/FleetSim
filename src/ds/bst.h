@@ -20,8 +20,8 @@ public:
     ~BST() {
         destroy(root);
     }
-    BST(const BST&) = delete;              // no copying for now
-    BST& operator=(const BST&) = delete;   // no assigning for now
+    BST(const BST&) = delete;   
+    BST& operator=(const BST&) = delete; 
 
     void insert(const T& key) {
         root = insert_helper(root, key);
@@ -91,7 +91,7 @@ public:
     void zeroOneChildRemove(Node*& node) {
         Node * temp = node;
         if (node->right == nullptr) {
-            node = node->left; // REASSIGNMENT 
+            node = node->left; 
         } else {
             node = node->right;
         }
@@ -104,7 +104,7 @@ public:
     void twoChildrenRemove(Node*& node) {
         Node * replacement = rightMost(node->left);
         node->key = replacement->key;
-        remove_helper(node->left, node->key); // 
+        remove_helper(node->left, node->key);  
     }
 
     Node * rightMost(Node* node) {
