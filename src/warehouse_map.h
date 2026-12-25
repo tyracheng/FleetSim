@@ -89,7 +89,6 @@ public:
     // split the floor into zones
     // a zone is a group of open locations a robot can drive between. 
     // a robot in one zone can never reach another zone
-
     // use BFS with queue<coords>
     std::vector<std::vector<Coords>> components() const {
         std::vector<std::vector<Coords>> zones;
