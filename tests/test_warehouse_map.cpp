@@ -44,16 +44,16 @@ int main() {
     check(m.edge(Coords(0, 0), Coords(2, 2)) == false, "far apart locations are not joined");
     check(m.edge(Coords(0, 2), Coords(-1, 2)) == false, "no aisle off the map");
 
-    std::cout << "--- neighbors ---\n";
-    std::vector<Coords> n00 = m.neighbors(0, 0);
-    check(n00.size() == 2 && has(n00, 1, 0) && has(n00, 0, 1), "corner (0,0) has 2 neighbors");
-    std::vector<Coords> n10 = m.neighbors(1, 0);
+    std::cout << "--- neighbours ---\n";
+    std::vector<Coords> n00 = m.neighbours(0, 0);
+    check(n00.size() == 2 && has(n00, 1, 0) && has(n00, 0, 1), "corner (0,0) has 2 neighbours");
+    std::vector<Coords> n10 = m.neighbours(1, 0);
     check(n10.size() == 1 && has(n10, 0, 0), "(1,0) has 1 neighbor, wall on its right and below");
-    std::vector<Coords> n22 = m.neighbors(2, 2);
-    check(n22.size() == 2 && has(n22, 1, 2) && has(n22, 3, 2), "(2,2) has 2 neighbors");
-    std::vector<Coords> n31 = m.neighbors(3, 1);
-    check(n31.size() == 2 && has(n31, 3, 0) && has(n31, 3, 2), "(3,1) has 2 neighbors");
-    check(m.neighbors(1, 1).size() == 0, "a wall has no neighbors");
+    std::vector<Coords> n22 = m.neighbours(2, 2);
+    check(n22.size() == 2 && has(n22, 1, 2) && has(n22, 3, 2), "(2,2) has 2 neighbours");
+    std::vector<Coords> n31 = m.neighbours(3, 1);
+    check(n31.size() == 2 && has(n31, 3, 0) && has(n31, 3, 2), "(3,1) has 2 neighbours");
+    check(m.neighbours(1, 1).size() == 0, "a wall has no neighbours");
 
     std::cout << "--- components ---\n";
     std::vector<int> s1 = zone_sizes(m);
