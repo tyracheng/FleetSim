@@ -36,7 +36,7 @@ public:
             return false;
         }
 
-        return rows_[y][x] == '.';
+        return rows_[y][x] != '#' || rows_[y][x] != 'T';
     }
 
     // is there an aisle between a and b?
@@ -139,3 +139,7 @@ public:
 private:
     std::vector<std::string> rows_;
 };
+
+// D: drop off dock where robots deliver items
+// S: pickup station where robots collect items 
+// C: charging spot where robot recharges battery
