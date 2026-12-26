@@ -21,7 +21,7 @@ inline void bfs(const Graph& g, int start, int* dist, int* parent) {
     while (!toExplore.empty()) {
         int v = toExplore.front();
         toExplore.dequeue(); // 
-        for (const Graph::Edge* e = g.edges_of(v); e != nullptr; e = e->next) {
+        for (const Graph::Edge * e = g.edges_of(v); e != nullptr; e = e->next) {
             int w = e->to;
             if (dist[w] == -1) {
                 dist[w] = dist[v] + 1; // mark as visited
@@ -36,8 +36,8 @@ inline void bfs(const Graph& g, int start, int* dist, int* parent) {
 // how many aisles between two locations (fewest stops), -1 if the robot cannot get there. 
 inline int shortest_path_length(const Graph& g, int start, int end) {
     int n = g.num_vertices();
-    int* d = new int[n];
-    int* p = new int[n];
+    int * d = new int[n];
+    int * p = new int[n];
 
     bfs(g, start, d, p);
     

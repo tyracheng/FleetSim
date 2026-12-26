@@ -36,7 +36,13 @@ public:
             return false;
         }
 
-        return rows_[y][x] != '#' || rows_[y][x] != 'T';
+        if (rows_[y][x] == '#') {
+            return false;
+        } else if (rows_[y][x] == 'T') {
+            return false;
+        }
+
+        return true;
     }
 
     // is there an aisle between a and b?
