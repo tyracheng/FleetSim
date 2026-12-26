@@ -9,8 +9,29 @@
 // Throws std::runtime_error if the file can't be opened, is empty,
 // or has rows of different lengths.
 inline WarehouseMap load_map(const std::string& path) {
-    // TODO 1: open the file and read every line into a vector<string>
-    // TODO 2: if the file can't open, or there are no rows, throw std::runtime_error("some message")
-    // TODO 3: if any row's length differs from the first row's, throw as well
-    // TODO 4: return WarehouseMap(rows);
+    std::ifstream inf{path};
+    if (!inf) {
+        throw std::runtime_error("Cannot open this file");
+    }
+
+    std::string strInput{};
+    std::vector<std::string> strings;
+
+    while (std::getline(inf, strInput)) {
+        strings.push_back(strInput);
+    }
+
+    if (strings.empty()) {
+        throw std::runtime_error("Map file is empty");
+    }
+
+    size_t length = strings[0].length();
+    for (size_t i = 0; i < strings.size(); i++) {
+        if (strings[i].length() != length) {
+            throw std::runtime_error("Row " + std::to_string(i + 1) + " is of different length \n");
+        }
+    }
+
+    WarehouseMap map(strings);
+    return map; 
 }
