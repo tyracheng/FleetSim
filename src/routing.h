@@ -113,6 +113,8 @@ inline SearchResult astar(const WarehouseMap& map, Coords start, Coords goal, bo
         if (closed[c.x][c.y] == false) {
             closed[c.x][c.y] = true;
             result.expanded++;
+        } else {
+            continue;
         }
 
         if (c == goal) {
