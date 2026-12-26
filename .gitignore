@@ -4,3 +4,4 @@ build/
 fleetsim
 *.dSYM/
 *.dSYM/
+*.dSYM/
