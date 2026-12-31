@@ -40,7 +40,7 @@ FleetSim began as a way to implement core data structures from scratch to study 
 ### Technical Highlights: 
 - From-Scratch Algorithms & Data Structures: Custom implementations of BFS, A*, and underlying priority queues/grids written without external pathfinding libraries.
 - Multi-Agent Coordination: Inspired by David Silver's "Cooperative Pathfinding" (AIIDE, 2005) to handle multi-agent path planning and collision avoidance.
-- ROS 2 & Simulation: Built a modular simulation environment integrating ROS 2 nodes and services for path requests and state updates.
+- ROS 2 & Simulation: A ROS 2 node (fleetsim_planner) that offers a GetPlan path-request service.
 - Zero-Dependency Visualization: Real-time terminal rendering built directly with ANSI escape codes.
 
 References
