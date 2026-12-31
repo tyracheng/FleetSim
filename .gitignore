@@ -1,0 +1,12 @@
+build/
+*.o
+.DS_Store
+fleetsim
+*.dSYM/
+*.dSYM/
+*.dSYM/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+/test_*
+*.dSYM
